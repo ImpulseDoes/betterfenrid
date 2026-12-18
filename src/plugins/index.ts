@@ -5,6 +5,7 @@ import badges from './badges'
 import betterEmbedFormats from './betterEmbedFormats'
 import betterFenrid from './betterFenrid'
 import betterFolders from './betterFolders'
+import betterRoles from './betterRoles'
 import betterSessions from './betterSessions'
 import bulkLeaveServers from './bulkLeaveServers'
 import cameraQuality from './cameraQuality'
@@ -53,6 +54,7 @@ export const plugins = [
     betterEmbedFormats,
     betterFenrid,
     betterFolders,
+    betterRoles,
     betterSessions,
     bulkLeaveServers,
     cameraQuality,

@@ -19,9 +19,7 @@ const CSS = `
   z-index: 50;
   display: flex;
   flex-direction: column;
-  /* The same background as the settings window it sits in */
   background: inherit;
-  /* A solid base under it, in case the window's own background lets things show through */
   background-color: rgb(from var(--popups-and-modals, #111214) r g b / 1);
   animation: bf-fade-in 120ms ease-out;
 }
@@ -56,6 +54,10 @@ const CSS = `
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 4px 16px 32px;
+}
+
+html {
+  --fenrid-layout-viewport-height: 100dvh !important;
 }
 `
 
@@ -264,5 +266,6 @@ export default definePlugin({
     })
 
     check()
+
   },
 })

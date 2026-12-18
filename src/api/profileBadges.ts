@@ -10,6 +10,7 @@ export const CARD_BADGE = 'bf-profile-badge'
 const OWN_ROW = 'data-bf-badge-row'
 const ROW_CLASS = 'flex max-w-full shrink-0 flex-wrap items-center gap-1 rounded-md bg-popups-and-modals/90 p-1 ring-1 ring-white/5 backdrop-blur'
 const ACCOUNT_ROW_CLASS = 'absolute right-3 top-[114px] z-30 flex items-center gap-1 rounded-md bg-popups-and-modals/90 p-1 ring-1 ring-white/5 backdrop-blur'
+const MOBILE_ROW_CLASS = 'absolute right-5 top-3 flex items-center gap-1.5 rounded-xl bg-secondary-button/80 p-2'
 
 type Props = Record<string, any>
 
@@ -155,6 +156,13 @@ function updateOwnRow(line: Element, holder: Element, rowClass: string, place: (
   if (!own) place(row)
 }
 
+function mobileBadgeHolder(line: Element): Element | null {
+
+  const strip = line.parentElement?.parentElement?.previousElementSibling
+
+  return strip?.classList.contains('relative') && strip.classList.contains('h-12') ? strip : null
+}
+
 // Fenrid's username line ("@name • pronouns") in a profile card, for cards with no badge row to join
 function updateCards(root: Element) {
 
@@ -172,8 +180,10 @@ function updateCards(root: Element) {
     if (!line.textContent?.trim().startsWith('@') || line.closest(Selectors.message) || line.closest('.bf-root')) continue
 
     const accountCard = line.closest(Selectors.accountCard)
+    const strip = !accountCard && line.closest(Selectors.mobileDrawer) ? mobileBadgeHolder(line) : null
 
     if (accountCard) updateOwnRow(line, accountCard, ACCOUNT_ROW_CLASS, (row) => accountCard.prepend(row))
+    else if (strip) updateOwnRow(line, strip, MOBILE_ROW_CLASS, (row) => strip.append(row))
     else if (line.parentElement?.classList.contains('flex-wrap')) updateOwnRow(line, line.parentElement, ROW_CLASS, (row) => line.after(row))
   }
 }
