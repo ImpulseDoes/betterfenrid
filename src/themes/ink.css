@@ -1,0 +1,124 @@
+:root,
+.dark {
+  --ink-paper: #b0b0ae;
+  --ink-black: #000000;
+  --ink-crust: #121211;
+  --ink-mantle: #181817;
+  --ink-base: #1e1e1d;
+  --ink-raised: #262625;
+  --ink-raised-2: #30302e;
+  --ink-raised-3: #3b3b39;
+  --ink-line: #2c2c2a;
+  --ink-line-strong: #41413f;
+  --ink-shade: rgb(0 0 0 / 72%);
+
+  --onyx-base: var(--ink-base);
+  --onyx-raised: var(--ink-raised);
+  --onyx-raised-2: var(--ink-raised-2);
+  --onyx-raised-3: var(--ink-raised-3);
+  --onyx-line: var(--ink-line);
+  --onyx-line-strong: var(--ink-line-strong);
+
+  --background: transparent;
+  --foreground: #f2f2ef;
+  --server-sidebar: var(--ink-crust);
+  --channel-sidebar: var(--ink-mantle);
+  --main-chat-area: transparent;
+  --member-list: var(--ink-mantle);
+  --sidebar: var(--ink-mantle);
+  --message-embed-background: rgb(18 18 17 / 82%);
+  --popups-and-modals: var(--ink-base);
+  --borders-and-separators: var(--ink-line);
+  --secondary-button: var(--ink-raised-2);
+  --secondary-button-hover: var(--ink-raised-3);
+
+  --primary-action: var(--ink-paper);
+  --primary-hover: #c9c9c6;
+  --primary-foreground: var(--ink-black);
+  --sidebar-primary-foreground: var(--ink-black);
+
+  --danger-button: #c45a5a;
+  --danger-button-hover: #ad4c4c;
+  --danger-button-foreground: #fff;
+  --danger-secondary-button: rgb(196 90 90 / 15%);
+  --danger-secondary-button-hover: rgb(196 90 90 / 25%);
+  --danger-secondary-foreground: #f2f2ef;
+
+  --accent-vibrant: #e4e4e1;
+  --success-green: #8fb394;
+  --error-red: #d86a6a;
+  --warning-yellow: #d9bf7a;
+
+  --text-primary: #f2f2ef;
+  --text-secondary: #d6d6d3;
+  --text-muted: var(--ink-paper);
+  --interactive-hover: #fff;
+  --hover-overlay: rgb(255 255 255 / 5%);
+  --active-overlay: rgb(255 255 255 / 9%);
+
+  --muted: var(--ink-raised);
+  --accent: var(--ink-raised);
+  color-scheme: dark;
+}
+
+html {
+  --ink-wallpaper: linear-gradient(var(--ink-shade), var(--ink-shade)), var(--ink-background) right bottom / auto 100% no-repeat var(--ink-paper);
+  --bf-page-background: var(--ink-wallpaper);
+  background: var(--ink-wallpaper) !important;
+  background-attachment: fixed !important;
+}
+
+@media (min-width: 1024px) {
+  html:has(aside.bg-member-list[class*="w-[264px]"]) {
+    background-position: 0 0, right 264px bottom !important;
+  }
+}
+
+body {
+  background: transparent !important;
+}
+
+.text-background,
+.text-main-chat-area {
+  color: var(--ink-crust);
+}
+
+.fenrid-settings-root {
+  --popups-and-modals: var(--ink-base);
+  background: var(--ink-base);
+}
+
+[role="dialog"]:not(.fenrid-settings-root),
+[data-radix-popper-content-wrapper] {
+  --background: var(--popups-and-modals);
+  --main-chat-area: var(--popups-and-modals);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background-color: var(--ink-raised-3);
+}
+
+.dark .ProseMirror :not(pre)>code {
+  background: var(--ink-raised-2);
+  color: #f2f2ef;
+}
+
+.dark .chat-app .ProseMirror pre,
+.dark .ProseMirror pre,
+.dark .ProseMirror codeBlock {
+  border-color: var(--ink-line-strong);
+  background: var(--ink-crust) !important;
+}
+
+[data-mentioned-current-user="true"] {
+  background: rgb(176 176 174 / 12%);
+  box-shadow: inset 2px 0 0 var(--ink-paper);
+}
+
+[data-mentioned-current-user="true"]:hover {
+  background: rgb(176 176 174 / 17%);
+}
+
+.w-1.rounded-r-full.bg-text-primary {
+  background-color: var(--ink-paper);
+}

@@ -1,0 +1,131 @@
+:root,
+.dark {
+  --dusk-accent: #f59ac0;
+  --dusk-accent-hover: #f9b6d2;
+  --dusk-gold: #fdd690;
+  --dusk-night: rgb(8 12 36);
+  --dusk-shade: rgb(10 10 34 / 55%);
+  --dusk-settings-shade: rgb(8 8 28 / 70%);
+  --dusk-glass: rgb(8 12 36 / 38%);
+  --dusk-solid: rgb(16 16 42 / 90%);
+  --dusk-card: rgb(255 255 255 / 8%);
+  --dusk-card-hover: rgb(255 255 255 / 14%);
+  --dusk-card-active: rgb(255 255 255 / 20%);
+  --dusk-border: rgb(255 255 255 / 11%);
+  --dusk-border-strong: rgb(255 255 255 / 19%);
+
+  --onyx-base: var(--dusk-glass);
+  --onyx-raised: var(--dusk-card);
+  --onyx-raised-2: var(--dusk-card-hover);
+  --onyx-raised-3: var(--dusk-card-active);
+  --onyx-line: var(--dusk-border);
+  --onyx-line-strong: var(--dusk-border-strong);
+
+  --background: transparent;
+  --foreground: #ffffff;
+  --server-sidebar: transparent;
+  --channel-sidebar: transparent;
+  --main-chat-area: transparent;
+  --member-list: transparent;
+  --sidebar: transparent;
+  --message-embed-background: var(--dusk-glass);
+  --popups-and-modals: var(--dusk-solid);
+  --borders-and-separators: var(--dusk-border);
+  --secondary-button: rgb(255 255 255 / 10%);
+  --secondary-button-hover: rgb(255 255 255 / 18%);
+
+  --primary-action: var(--dusk-accent);
+  --primary-hover: var(--dusk-accent-hover);
+  --primary-foreground: #1a0f24;
+  --sidebar-primary-foreground: #1a0f24;
+
+  --danger-button: #e0455d;
+  --danger-button-hover: #c93b51;
+  --danger-button-foreground: #ffffff;
+  --danger-secondary-button: rgb(224 69 93 / 16%);
+  --danger-secondary-button-hover: rgb(224 69 93 / 26%);
+  --danger-secondary-foreground: #ffffff;
+
+  --accent-vibrant: var(--dusk-gold);
+  --success-green: #6fd3a4;
+  --error-red: #ff6b7f;
+  --warning-yellow: var(--dusk-gold);
+
+  --text-primary: #ffffff;
+  --text-secondary: #e6defa;
+  --text-muted: #b7aed6;
+  --interactive-hover: #ffffff;
+  --hover-overlay: rgb(255 255 255 / 7%);
+  --active-overlay: rgb(255 255 255 / 13%);
+
+  --muted: var(--dusk-glass);
+  --accent: var(--dusk-glass);
+  color-scheme: dark;
+}
+
+html {
+  --bf-page-background: linear-gradient(var(--dusk-shade), var(--dusk-shade)), var(--dusk-background) center / cover no-repeat var(--dusk-night);
+  background: linear-gradient(var(--dusk-shade), var(--dusk-shade)) fixed, var(--dusk-background) center / cover no-repeat fixed var(--dusk-night) !important;
+}
+
+body {
+  background: transparent !important;
+}
+
+.text-background,
+.text-main-chat-area {
+  color: #0b0b1a;
+}
+
+.bg-popups-and-modals,
+.bg-popover,
+.bg-message-embed-background,
+[role="menu"] {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.fenrid-settings-root {
+  --popups-and-modals: rgb(8 10 30 / 45%);
+  background: linear-gradient(var(--dusk-settings-shade), var(--dusk-settings-shade)), var(--dusk-background) center / cover no-repeat var(--dusk-night);
+}
+
+.bf-panel {
+  --bf-panel-bg: transparent !important;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background-color: rgb(255 255 255 / 20%);
+}
+
+[data-mentioned-current-user="true"] {
+  background: rgb(245 154 192 / 12%);
+  box-shadow: inset 2px 0 0 var(--dusk-accent);
+}
+
+[data-mentioned-current-user="true"]:hover {
+  background: rgb(245 154 192 / 18%);
+}
+
+.w-1.rounded-r-full.bg-text-primary {
+  background-color: var(--dusk-accent);
+}
+
+.dark .ProseMirror :not(pre)>code {
+  background: var(--dusk-glass);
+  border: 1px solid var(--dusk-border);
+  color: var(--dusk-gold);
+}
+
+.dark .chat-app .ProseMirror pre,
+.dark .ProseMirror pre,
+.dark .ProseMirror codeBlock {
+  border-color: var(--dusk-border);
+  background: var(--dusk-glass) !important;
+}
+
+[role="dialog"]:not(.fenrid-settings-root),
+[data-radix-popper-content-wrapper] {
+  --background: var(--popups-and-modals);
+  --main-chat-area: var(--popups-and-modals);
+}

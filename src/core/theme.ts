@@ -3,8 +3,10 @@ import animeGlass from '../themes/anime-glass.css'
 import catppuccinMocha from '../themes/catppuccin-mocha.css'
 import darkMatter from '../themes/dark-matter.css'
 import dracula from '../themes/dracula.css'
+import dusk from '../themes/dusk.css'
 import frostedGlass from '../themes/frosted-glass.css'
 import impulse from '../themes/impulse.css'
+import ink from '../themes/ink.css'
 import lilyPichu from '../themes/lily-pichu.css'
 import mrsWicket from '../themes/mrs-wicket.css'
 import naat from '../themes/naat.css'
@@ -74,6 +76,15 @@ export const THEMES: ThemeDef[] = [
     css: `${nord}\n${hardcodedColors}`,
   },
   {
+    id: 'ink',
+    name: 'Ink',
+    author: 'Better Fenrid',
+    description: 'Solid charcoal panels like Nord, with a black-ink sketch of a girl behind the chat.',
+    preview: { bg: '#181817', surface: '#262625', accent: '#b0b0ae', text: '#f2f2ef' },
+    assets: { 'ink-background': 'ink-background.jpg' },
+    css: `${ink}\n${hardcodedColors}`,
+  },
+  {
     id: 'tokyo-night',
     name: 'Tokyo Night',
     author: 'Folke',
@@ -121,6 +132,15 @@ export const THEMES: ThemeDef[] = [
     preview: { bg: '#101018', surface: '#1b1b28', accent: '#b89eff', text: '#ffffff' },
     assets: { 'translucence-background': 'translucence-background.jpg' },
     css: `${translucence}\n${hardcodedColors}`,
+  },
+  {
+    id: 'dusk',
+    name: 'Dusk',
+    author: 'Better Fenrid',
+    description: 'Frosted glass like Translucence over a sunset street by Aenami, with pink and streetlight-gold accents.',
+    preview: { bg: '#14123a', surface: '#2a2456', accent: '#f59ac0', text: '#ffffff' },
+    assets: { 'dusk-background': 'dusk-background.jpg' },
+    css: `${dusk}\n${hardcodedColors}`,
   },
   {
     id: 'impulse',
