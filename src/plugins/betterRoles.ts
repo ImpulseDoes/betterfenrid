@@ -1,11 +1,16 @@
 import { h } from '../core/dom'
 import { definePlugin } from '../core/plugins'
 import { findProps } from '../core/react'
+import { Selectors } from '../core/selectors'
 
 type Data = Record<string, any>
 
 const TAB = '[data-slot="server-roles-tab"]'
 const NAME = '.size-3.rounded-full + span.flex-1.truncate'
+const EDITOR_HEADER = `${TAB} .h-16:has(> .size-4.rounded-full + h2.truncate)`
+const CHANNEL_ROLE = '[data-slot="channel-permissions-tab"] button > .size-2\\.5.rounded-full + span.truncate'
+const PICKER_ROLE = 'ul > li > button.w-full.text-left > .size-2\\.5.shrink-0.rounded-full + span.truncate:last-child'
+const PROFILE_ROLE = `${Selectors.mobileDrawer} .inline-flex.max-w-full.rounded-lg > .size-3.rounded-full + span.truncate`
 const COUNT = 'bf-role-count'
 const PAGE_SIZE = 50
 const MAX_PAGES = 100
@@ -22,11 +27,30 @@ const CSS = `
 `
 
 const FULL_NAMES = `
-${TAB} ${NAME} {
+${TAB} ${NAME},
+${EDITOR_HEADER} > h2,
+${CHANNEL_ROLE},
+${PICKER_ROLE},
+${PROFILE_ROLE} {
+  min-width: 0;
   overflow: visible;
   white-space: normal;
   text-overflow: clip;
   overflow-wrap: anywhere;
+}
+
+${EDITOR_HEADER} {
+  height: auto;
+  min-height: 4rem;
+  padding-block: 10px;
+}
+
+[data-slot="permission-grid"] > header h2 {
+  overflow-wrap: anywhere;
+}
+
+[data-slot="permission-grid"] > header .size-4.rounded-full {
+  flex-shrink: 0;
 }
 `
 
